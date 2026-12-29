@@ -63,7 +63,8 @@ go re-mirror the site by hand every time. So:
   `master`, so I get a chance to actually look at it first.
 - **On a schedule**: *Check content freshness* runs weekly and opens a
   `content-freshness` issue the moment it's out of sync, so I don't have to
-  remember to check either.
+  remember to check either. It then runs
+  *Update film data*, which opens the PR.
 
 ## Testing / CI
 
@@ -71,8 +72,8 @@ I don't trust "the image built" as proof that anything actually works, so
 every push/PR touching the image builds it, boots a real container, and
 pokes at it: page structure, gzip, the security headers, static assets,
 non-root/no-sudo/no-world-writable-files, and a Playwright script that
-checks the animation actually advances frames and that `Stop()`/`Play()`
-etc. do what they say. See `.github/workflows/test.yml` if you want the
+checks the animation actually advances frames and that `Stop()` and `Play()`
+do what they say. See `.github/workflows/test.yml` if you want the
 gory details.
 
 `.woodpecker.yml` does the actual multi-arch build and Docker Hub push once
