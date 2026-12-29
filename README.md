@@ -11,7 +11,7 @@ completely self hosted.
 [![Docker Pulls](https://img.shields.io/docker/pulls/modem7/docker-starwars)](https://hub.docker.com/r/modem7/docker-starwars)
 [![Docker Image Size (tag)](https://img.shields.io/docker/image-size/modem7/docker-starwars/latest)](https://hub.docker.com/r/modem7/docker-starwars)
 [![GitHub last commit](https://img.shields.io/github/last-commit/modem7/docker-starwars)](https://github.com/modem7/docker-starwars/commits/master)
-[![License: MIT](https://img.shields.io/github/license/modem7/docker-starwars)](LICENCE.txt)
+[![License: MIT](https://img.shields.io/github/license/modem7/docker-starwars)](https://github.com/modem7/docker-starwars/blob/master/LICENCE.txt)
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/modem7)
 
@@ -47,7 +47,7 @@ Open `http://localhost:8080` and enjoy.
   `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`) — see
   `conf/nginx-site.conf` if you want the specifics
 - `/healthz` backs the built-in `HEALTHCHECK`, so it actually means something
-- Multi-arch: `amd64`, `arm/v6`, `arm/v7`, `arm64/v8`
+- Multi-arch: `amd64`, `arm64/v8`
 
 ## Keeping the animation content up to date
 
@@ -63,7 +63,8 @@ go re-mirror the site by hand every time. So:
   `master`, so I get a chance to actually look at it first.
 - **On a schedule**: *Check content freshness* runs weekly and opens a
   `content-freshness` issue the moment it's out of sync, so I don't have to
-  remember to check either.
+  remember to check either. It then runs
+  *Update film data*, which opens the PR.
 
 ## Testing / CI
 
@@ -71,8 +72,8 @@ I don't trust "the image built" as proof that anything actually works, so
 every push/PR touching the image builds it, boots a real container, and
 pokes at it: page structure, gzip, the security headers, static assets,
 non-root/no-sudo/no-world-writable-files, and a Playwright script that
-checks the animation actually advances frames and that `Stop()`/`Play()`
-etc. do what they say. See `.github/workflows/test.yml` if you want the
+checks the animation actually advances frames and that `Stop()` and `Play()`
+do what they say. See `.github/workflows/test.yml` if you want the
 gory details.
 
 `.woodpecker.yml` does the actual multi-arch build and Docker Hub push once
@@ -96,4 +97,4 @@ Not my work, I just packaged it up:
 
 ## License
 
-MIT, see [LICENCE.txt](LICENCE.txt).
+MIT, see [LICENCE.txt](https://github.com/modem7/docker-starwars/blob/master/LICENCE.txt).
