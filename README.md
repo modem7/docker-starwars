@@ -11,7 +11,7 @@ completely self hosted.
 [![Docker Pulls](https://img.shields.io/docker/pulls/modem7/docker-starwars)](https://hub.docker.com/r/modem7/docker-starwars)
 [![Docker Image Size (tag)](https://img.shields.io/docker/image-size/modem7/docker-starwars/latest)](https://hub.docker.com/r/modem7/docker-starwars)
 [![GitHub last commit](https://img.shields.io/github/last-commit/modem7/docker-starwars)](https://github.com/modem7/docker-starwars/commits/master)
-[![License: MIT](https://img.shields.io/github/license/modem7/docker-starwars)](LICENCE.txt)
+[![License: MIT](https://img.shields.io/github/license/modem7/docker-starwars)](https://github.com/modem7/docker-starwars/blob/master/LICENCE.txt)
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/modem7)
 
@@ -47,7 +47,7 @@ Open `http://localhost:8080` and enjoy.
   `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`) — see
   `conf/nginx-site.conf` if you want the specifics
 - `/healthz` backs the built-in `HEALTHCHECK`, so it actually means something
-- Multi-arch: `amd64`, `arm/v6`, `arm/v7`, `arm64/v8`
+- Multi-arch: `amd64`, `arm64/v8`
 
 ## Keeping the animation content up to date
 
@@ -96,4 +96,4 @@ Not my work, I just packaged it up:
 
 ## License
 
-MIT, see [LICENCE.txt](LICENCE.txt).
+MIT, see [LICENCE.txt](https://github.com/modem7/docker-starwars/blob/master/LICENCE.txt).
